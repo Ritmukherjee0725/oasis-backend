@@ -16,14 +16,22 @@ const app = express();
 const server = http.createServer(app);
 const io = socketIo(server, {
   cors: {
-    origin: process.env.FRONTEND_URL || "http://localhost:3000",
+    origin: [
+      process.env.FRONTEND_URL || "http://localhost:3000",
+      "https://oasis-frontend-bay.vercel.app",
+      "https://oasis-frontend-3dlci2w8c-rit-mukherjees-projects.vercel.app"
+    ],
     methods: ["GET", "POST"]
   }
 });
 
 // Middleware
 app.use(cors({
-  origin: process.env.FRONTEND_URL || "http://localhost:3000",
+  origin: [
+    process.env.FRONTEND_URL || "http://localhost:3000",
+    "https://oasis-frontend-bay.vercel.app",
+    "https://oasis-frontend-3dlci2w8c-rit-mukherjees-projects.vercel.app"
+  ],
   credentials: true
 }));
 app.use(express.json());
